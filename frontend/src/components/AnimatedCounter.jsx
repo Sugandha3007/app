@@ -6,6 +6,8 @@ const AnimatedCounter = ({ end, duration = 2000, suffix = '' }) => {
   const counterRef = useRef(null);
 
   useEffect(() => {
+    const currentElement = counterRef.current;
+    
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -15,13 +17,13 @@ const AnimatedCounter = ({ end, duration = 2000, suffix = '' }) => {
       { threshold: 0.3 }
     );
 
-    if (counterRef.current) {
-      observer.observe(counterRef.current);
+    if (currentElement) {
+      observer.observe(currentElement);
     }
 
     return () => {
-      if (counterRef.current) {
-        observer.unobserve(counterRef.current);
+      if (currentElement) {
+        observer.unobserve(currentElement);
       }
     };
   }, []);
